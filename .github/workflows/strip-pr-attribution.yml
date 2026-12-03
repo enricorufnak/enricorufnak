@@ -2,7 +2,7 @@ name: Strip PR attribution
 
 # Removes tool footers that sessions add to PR descriptions and comments.
 # Runs from the default branch, so it also covers PRs opened before a merge.
-# repo-guard template v2: the job only starts when the text holds one of the markers the script removes
+# The job only starts when the text holds one of the markers the script removes
 # (contains() ignores case, so a stray hit only costs a run that changes nothing).
 
 on:
@@ -31,7 +31,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - uses: actions/github-script@v7
+      - uses: actions/github-script@v9
         with:
           script: |
             const patterns = [
