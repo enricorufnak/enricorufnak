@@ -17,7 +17,9 @@ Mir ist wichtig, dass Software für Nutzer genauso verständlich ist wie für da
 
 ## Woran ich gerade arbeite
 
-Neben meiner Arbeit betreibe ich rund ein Dutzend Web-Projekte: eigene Ideen, aber auch Seiten, mit denen ich Vereine und Initiativen unterstütze, von statischen Seiten bis zu einer Vereinsverwaltung in Laravel. Damit das mit wenig Aufwand stabil bleibt, habe ich eine kleine Plattform gebaut:
+Am liebsten baue ich Software, die ein echtes Problem löst, zum Beispiel für Vereine und Initiativen. Andere Projekte sind meine Spielwiese, um Neues auszuprobieren.
+
+Neben meiner Arbeit betreibe und baue ich rund 20 Web-Projekte, elf davon schon live: eigene Ideen und Seiten für den guten Zweck, von statischen Seiten bis zu einer Vereinsverwaltung in Laravel. Damit das mit wenig Aufwand stabil bleibt, habe ich eine kleine Plattform gebaut:
 
 ```mermaid
 flowchart LR
@@ -25,23 +27,29 @@ flowchart LR
         K[Seiten-Baukasten<br/>Layout, SEO, CSP, Recht]
         P[PWA-Baukasten<br/>Manifest, Service Worker]
         L[Launch-Checkliste<br/>Security, SEO, Recht]
+        W[Täglicher Repo-Check<br/>Branch-Schutz, Dependabot]
     end
-    K -- Pull Request --> R[(11 Projekt-Repos)]
-    P -- Pull Request --> R
-    L -- KI-Agent prüft --> R
+    K -- Pull Request --> R[(rund 20 Projekt-Repos)]
+    P -- Pull Request, bei Bedarf --> R
+    L -- CI-Bausteine + KI-Agent --> R
+    W -- prüft täglich --> R
     R --> CI[GitHub Actions<br/>Build, Links, Indexierung]
-    CI --> D[Deploy-Werkzeug<br/>mit Prüf-Gates]
+    CI -- muss grün sein --> D[Deploy-Werkzeug<br/>mit Prüf-Gates]
     D -->|Gates grün| S[Server<br/>atomarer Release]
     S -->|Smoke-Test rot| RB[automatischer Rollback]
 ```
 
-- **Ein Standard, viele Projekte:** Gemeinsame Bausteine kommen per Pull Request in jedes Projekt, ohne npm-Registry und ohne Token in der CI.
-- **Deployments, die sich selbst absichern:** Erst CI, Changelog, Qualität (axe, Lighthouse) und Kit-Stand prüfen, dann atomar umschalten, bei Fehlern automatisch zurück.
+- **Ein Standard, viele Projekte:** Seiten- und PWA-Baukasten kommen als Pull Request ins Projekt: Die Projekt-CI prüft jedes Update gegen den echten Code, und ein Gate verhindert, dass ein Projekt mit veralteten Bausteinen live geht. CI-Bausteine sind versionierte, wiederverwendbare GitHub Actions. Ein täglicher Check hält Branch-Schutz, Dependabot und gemeinsame Dateien in allen Repos gleich.
+- **Deployments, die sich selbst absichern:** Erst CI, Changelog, Secret-Scan, Abhängigkeiten, Qualität (axe, Lighthouse) und den Stand der gemeinsamen Bausteine prüfen, dann atomar umschalten, bei Fehlern automatisch zurück.
 - **KI-Agenten mit festen Regeln:** Aufgaben laufen als Tasks mit Pull-Request-Pflicht und Freigabe, die Agenten setzen um, ich entscheide.
 
 ## Lesenswert
 
 📐 [engineering-notes](https://github.com/enricorufnak/engineering-notes): Case Studies aus meinen Projekten, jeweils Problem, Entscheidung und Ergebnis. Zuerst: [Deployments, die sich selbst absichern](https://github.com/enricorufnak/engineering-notes/blob/main/deploy-pipeline.md).
+
+🗂️ [Projekt-Steckbriefe auf rufnak.de](https://www.rufnak.de/projekte/): ausgewählte Projekte kurz vorgestellt, von der Vereinsverwaltung bis zum Deploy-Werkzeug.
+
+Wie das im Detail aufgebaut ist, erzähle ich gern im Gespräch.
 
 ## Kontakt
 
